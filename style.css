@@ -1,0 +1,77 @@
+body{margin:0}[hidden]{display:none!important}
+/* Layout: one centred column; name gate, then ten notes */
+:root{color-scheme:dark;--sky:#22153f;--card:#fff6e6;--ink:#33204f;--text:#fdf3e3;--gold:#ffc145;--rose:#ff7a9c;
+--display:'Playfair Display',Georgia,serif;--body:'Nunito',system-ui,sans-serif}
+body{background:var(--sky);color:var(--text);font:17px/1.6 var(--body);min-height:100%}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{max-width:30rem;margin:auto;padding-block:48px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));text-align:center}
+h1{font:600 clamp(2.6rem,13vw,4rem)/1.05 var(--display);margin:0 0 16px;color:var(--gold);overflow-wrap:anywhere}
+label{display:block;margin:28px 0 8px;font-weight:400}
+input,button{box-sizing:border-box;width:100%;font:700 1.05rem var(--body);border-radius:12px;padding:14px;border:2px solid transparent}
+input{background:var(--card);color:var(--ink);text-align:center}
+button{background:var(--rose);color:var(--ink);margin-top:12px;cursor:pointer}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+ol{list-style:none;padding:0;margin:32px 0;display:grid;gap:16px;text-align:left}
+li{background:var(--card);color:var(--ink);padding:20px;border-radius:4px 22px 4px 22px;animation:up .6s both}
+li b{display:block;font:600 1.25rem var(--display);margin-bottom:4px}
+.sign{font:italic 500 1.4rem var(--display)}
+#gift{width:auto;background:none;border:0;padding:8px;font-size:6rem;line-height:1.2;animation:wiggle 2s infinite}
+.row{display:flex;justify-content:center;gap:8px;margin:8px 0}
+.balloon{width:auto;flex:1;background:none;font-size:2.8rem;padding:4px;margin:0;animation:float 3s ease-in-out infinite}
+.balloon:nth-child(even){animation-delay:-1.5s}
+#wish{min-height:3.2em;color:var(--gold);font:italic 500 1.2rem var(--display)}
+li button{background:none;margin:0;padding:0;text-align:left;font:inherit;color:inherit}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-10deg)}84%{transform:rotate(10deg)}92%{transform:rotate(-6deg)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){#gift,.balloon{animation:none}}
+@keyframes up{from{transform:translateY(24px);opacity:.2}}
+@media (prefers-reduced-motion:reduce){li{animation:none}}
+body{background:radial-gradient(circle at 50% 0,var(--c1,#a3266f) 0,var(--c2,#55185d) 38%,var(--sky) 75%) var(--sky);font-weight:400}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffe7a3 1.5px,transparent 2px),radial-gradient(#fff 1px,transparent 1.5px);background-size:90px 110px,57px 71px;background-position:10px 20px,30px 5px;animation:twinkle 3s ease-in-out infinite alternate}
+main{position:relative;z-index:1}
+h1,.sign,#wish,li b{font-style:italic;font-weight:700}
+.hero span{display:block;font-size:.85em;color:var(--text);text-shadow:0 0 18px var(--rose)}
+.hero strong{display:block;font-size:1.75em;line-height:1.15;padding:0 .1em;background:linear-gradient(100deg,#ffc145,#fff3c4,#ff7a9c,#ffc145) 0/250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+#gate>p{font-style:italic;font-size:1.1rem}
+#form{background:#ffffff1c;border:2px solid #ffc14599;border-radius:24px;padding:4px 18px 20px;box-shadow:0 0 30px #ff7a9c55}
+#form button{background:linear-gradient(90deg,#ffc145,#ff7a9c);font-style:italic;font-size:1.2rem}
+#gift{filter:drop-shadow(0 0 22px #ffc145)}
+@keyframes shine{to{background-position:250% 0}}
+@keyframes twinkle{from{opacity:.25}to{opacity:.8}}
+@media (prefers-reduced-motion:reduce){body::after,.hero strong{animation:none}}
+h1,.sign,#wish,li b{font-weight:500}
+input,button,label,.cta{font-weight:600}
+li.sealed{background:none;padding:0}
+li .env{position:relative;display:block;height:150px;width:100%;background:#e8b96f;border-radius:14px;perspective:600px}
+.env span{position:absolute;display:block}
+.env .front{inset:0;border-radius:14px;background:#ffdc9e;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2}
+.env .flap{inset:0 0 40% 0;background:#f4c47a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s;z-index:3}
+.env .letter{left:12%;right:12%;top:18px;height:90px;background:var(--card);border-radius:8px;text-align:center;font-size:2rem;transition:transform .5s .4s;z-index:1}
+.env .seal{left:50%;top:52%;translate:-50% -50%;font-size:2.4rem;z-index:4;animation:beat 1.4s infinite}
+.env .tag{bottom:10px;left:0;right:0;text-align:center;font-size:.9rem;font-style:italic;z-index:4}
+.env.opening .flap{transform:rotateX(180deg);z-index:0}
+.env.opening .letter{transform:translateY(-55px)}
+.env.opening .seal{opacity:0}
+li.open{animation:unfold .7s both;transform-origin:top;box-shadow:0 0 24px #ffc14588}
+li.open p{margin:0;min-height:4.8em}
+.fly{position:fixed;pointer-events:none;z-index:3;font-size:1.4rem;animation:fly 1.2s ease-out forwards}
+@keyframes beat{50%{scale:1.2}}
+@keyframes unfold{from{transform:perspective(700px) rotateX(-90deg);opacity:0}}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(40deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.env .seal,li.open{animation:none}}
+.cta{display:inline-block;margin:8px 0;padding:8px 18px;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--rose));color:var(--ink);font-style:italic;font-weight:700;animation:beatcta 1.3s ease-in-out infinite}
+.row{gap:6px;margin:14px 0 40px}
+.balloon{min-width:0;height:72px;position:relative;padding:0}
+.balloon i{display:block;width:44px;max-width:90%;height:56px;margin:auto;position:relative;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:radial-gradient(circle at 32% 28%,#fff 0 6%,var(--b) 30%);box-shadow:inset -6px -8px 14px #0003,0 0 18px var(--b)}
+.balloon i::after{content:"";position:absolute;top:100%;left:50%;width:1.5px;height:28px;background:#fff9}
+.balloon.popped{animation:none}
+.balloon.popped i{background:none;box-shadow:none}
+.balloon.popped i::after{display:none}
+.balloon.popped i::before{content:"💥";font-size:2rem;font-style:normal;animation:gone .7s forwards}
+#wish.show{background:var(--card);color:var(--ink);border:3px solid var(--gold);border-radius:20px;padding:16px;font-size:1.35rem;box-shadow:0 0 28px var(--rose);animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes beatcta{50%{transform:scale(1.07)}}
+@keyframes pop{from{transform:scale(.3) rotate(-6deg);opacity:0}}
+@keyframes gone{to{transform:scale(1.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cta,#wish.show{animation:none}}
+h1,.sign,#wish,li b{font-weight:500}
+input,button,label,.cta{font-weight:600}

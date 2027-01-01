@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A New Year surprise for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&family=Nunito:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<section id="gate">
+<h1 class="hero"><span>Happy</span><span>New Year</span><strong>2027</strong></h1>
+<p>Someone who cares about you has left a surprise here.</p>
+<button id="gift" type="button" aria-label="Tap the gift">🎁</button>
+<p class="cta">🎉 Pop a balloon, reveal your wish! 👇</p>
+<div class="row" id="balloons"></div>
+<p id="wish" aria-live="polite"></p>
+<form id="form">
+<label for="name">Enter your name to open it</label>
+<input id="name" maxlength="40" required autocomplete="given-name" placeholder="Your name">
+<button>Open my surprise</button>
+</form>
+</section>
+<section id="notes" hidden>
+<h1 id="hello" tabindex="-1"></h1>
+<p>Your notes are sealed. Tap each one to open it.</p>
+<ol id="list"></ol>
+<p class="sign">May 2027 be gentle and generous with you. 💛</p>
+<button id="again" type="button">Celebrate again 🎆</button>
+</section>
+</main>
+<script src="script.js"></script>
